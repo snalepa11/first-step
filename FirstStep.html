@@ -1,0 +1,2588 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap");
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0 2rem;
+  }
+  .phone {
+    width: 340px;
+    height: 720px;
+    background: #0d0c0c;
+    border-radius: 44px;
+    border: 2px solid #2a2020;
+    position: relative;
+    overflow: hidden;
+    font-family: "DM Sans", sans-serif;
+    box-shadow:
+      0 0 0 6px #1a1010,
+      0 0 0 7px #2a2020;
+  }
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 28px;
+    background: #0d0c0c;
+    border-radius: 0 0 16px 16px;
+    z-index: 99;
+    border: 2px solid #2a2020;
+    border-top: none;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px 0;
+    font-size: 10px;
+    color: #6e5e5e;
+    font-weight: 500;
+  }
+  .screen {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 70px;
+  }
+  .screen::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #0d0c0c;
+    border-top: 1px solid #201818;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: 10px;
+    z-index: 50;
+  }
+  .tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #f0e8e8;
+    font-size: 11px;
+    font-family: "DM Sans", sans-serif;
+    padding: 6px 10px;
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: #eb001b;
+  }
+  .tab-btn i {
+    font-size: 20px;
+  }
+  .page {
+    padding: 0 16px;
+    display: none;
+  }
+  .page.visible {
+    display: block;
+  }
+  .card {
+    background: #160f0f;
+    border: 1px solid #201818;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6e5e5e;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .section-link {
+    font-size: 11px;
+    color: #f79e1b;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1a0808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    font-family: "Syne", sans-serif;
+    border: 2px solid #eb001b;
+    position: relative;
+  }
+  .avatar-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background: #f79e1b;
+    border-radius: 50%;
+    border: 2px solid #0d0c0c;
+  }
+  .avatar-wrap {
+    position: relative;
+  }
+  .profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0 16px;
+  }
+  .greeting {
+    font-size: 11px;
+    color: #4a3535;
+  }
+  .username {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0e8e8;
+    font-family: "Syne", sans-serif;
+  }
+  .notif-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #160f0f;
+    border: 1px solid #201818;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6e5e5e;
+    cursor: pointer;
+  }
+  .credit-ring {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+  }
+  .credit-ring svg {
+    transform: rotate(-90deg);
+  }
+  .credit-ring-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .credit-ring-val span:first-child {
+    font-size: 18px;
+    font-weight: 700;
+    color: #eb001b;
+    font-family: "Syne", sans-serif;
+  }
+  .credit-ring-val span:last-child {
+    font-size: 8px;
+    color: #4a3535;
+    margin-top: -2px;
+  }
+  .credit-badge {
+    display: inline-block;
+    background: #2e0a0a;
+    border: 1px solid #5c1a1a;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: #eb001b;
+  }
+  .pill {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    border: 1px solid #201818;
+    color: #4a3535;
+    background: none;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: #2e0a0a;
+    border-color: #5c1a1a;
+    color: #eb001b;
+  }
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 60px;
+    margin-bottom: 10px;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+  .bar-track {
+    width: 100%;
+    background: #1e1212;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    height: 48px;
+  }
+  .bar-fill {
+    width: 100%;
+    border-radius: 4px;
+  }
+  .bar-label {
+    font-size: 9px;
+    color: #4a3535;
+  }
+  .cat-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1a1212;
+    border-radius: 8px;
+    padding: 5px 9px;
+    flex: 1;
+    min-width: calc(50% - 4px);
+  }
+  .cat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cat-name {
+    font-size: 10px;
+    color: #6e5e5e;
+    flex: 1;
+  }
+  .cat-amount {
+    font-size: 10px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .receipt-btn {
+    width: 100%;
+    background: #2e0f0f;
+    border: 1px dashed #eb001b;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .receipt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #1a0808;
+    border: 1px solid #5c1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eb001b;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .income-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .income-seg {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .income-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .income-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .income-name {
+    font-size: 11px;
+    color: #6e5e5e;
+    flex: 1;
+  }
+  .income-amt {
+    font-size: 11px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .income-pct {
+    font-size: 10px;
+    color: #4a3535;
+    min-width: 28px;
+    text-align: right;
+  }
+  .add-income-btn {
+    padding: 5px 12px;
+    background: #2e1a0a;
+    border: 1px solid #5c3a1a;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #f79e1b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .program-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #201818;
+  }
+  .program-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .prog-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .prog-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .prog-next {
+    font-size: 10px;
+    color: #4a3535;
+    margin-top: 1px;
+  }
+  .prog-amt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f0e8e8;
+    font-family: "Syne", sans-serif;
+  }
+  .status-pill {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+  .vs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .vs-label {
+    font-size: 11px;
+    color: #6e5e5e;
+    width: 52px;
+    flex-shrink: 0;
+  }
+  .vs-track {
+    flex: 1;
+    height: 10px;
+    background: #1e1212;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .vs-fill {
+    height: 100%;
+    border-radius: 6px;
+  }
+  .vs-val {
+    font-size: 11px;
+    font-weight: 500;
+    color: #f0e8e8;
+    min-width: 44px;
+    text-align: right;
+  }
+  .wallet-hero {
+    background: #160f0f;
+    border: 1px solid #201818;
+    border-radius: 20px;
+    padding: 20px 16px 16px;
+    margin-bottom: 12px;
+  }
+  .wallet-addr {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    color: #6e5e5e;
+    letter-spacing: 0.3px;
+  }
+  .wallet-addr span {
+    color: #f79e1b;
+  }
+  .wallet-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .w-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .w-action-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #1e1212;
+    border: 1px solid #2a1818;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eb001b;
+    font-size: 20px;
+  }
+  .w-action-label {
+    font-size: 9px;
+    color: #6e5e5e;
+  }
+  .token-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #201818;
+  }
+  .token-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .token-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: "Syne", sans-serif;
+  }
+  .token-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .token-network {
+    font-size: 10px;
+    color: #4a3535;
+    margin-top: 1px;
+  }
+  .token-usd {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f0e8e8;
+    font-family: "Syne", sans-serif;
+  }
+  .token-bal {
+    font-size: 10px;
+    color: #4a3535;
+    font-family: "DM Mono", monospace;
+    margin-top: 1px;
+  }
+  .token-change {
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .alloc-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 2px;
+    margin: 12px 0 10px;
+  }
+  .alloc-seg {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .alloc-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .alloc-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #4a3535;
+  }
+  .alloc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tx-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #201818;
+  }
+  .tx-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .tx-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .tx-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .tx-date {
+    font-size: 10px;
+    color: #4a3535;
+    margin-top: 1px;
+    font-family: "DM Mono", monospace;
+  }
+  .tx-amt {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: "Syne", sans-serif;
+  }
+  .tx-hash {
+    font-size: 9px;
+    color: #4a3535;
+    font-family: "DM Mono", monospace;
+    margin-top: 1px;
+  }
+
+  /* ── PROFILE FIELDS ── */
+  .field-group {
+    margin-bottom: 14px;
+  }
+  .field-label {
+    font-size: 10px;
+    color: #6e5e5e;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 6px;
+  }
+  .field-input {
+    width: 100%;
+    background: #0d0c0c;
+    border: 1px solid #2a1818;
+    border-radius: 12px;
+    padding: 11px 14px;
+    color: #f0e8e8;
+    font-size: 13px;
+    font-family: "DM Sans", sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-input:focus {
+    border-color: #eb001b;
+  }
+  .field-input.mono {
+    font-family: "DM Mono", monospace;
+    letter-spacing: 0.5px;
+  }
+  .field-input-row {
+    position: relative;
+  }
+  .field-suffix {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #4a3535;
+    pointer-events: none;
+  }
+  .field-icon-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6e5e5e;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    padding: 4px;
+  }
+  .field-hint {
+    font-size: 10px;
+    color: #4a3535;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .photo-upload-area {
+    border: 1px dashed #5c1a1a;
+    border-radius: 16px;
+    background: #1a0808;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .photo-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #2e0a0a;
+    border: 3px solid #eb001b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-preview-inner {
+    font-size: 26px;
+    font-weight: 700;
+    color: #eb001b;
+    font-family: "Syne", sans-serif;
+    line-height: 1;
+  }
+  .photo-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    border-radius: 50%;
+  }
+  .photo-upload-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0e8e8;
+  }
+  .photo-upload-sub {
+    font-size: 10px;
+    color: #4a3535;
+  }
+  .photo-change-btn {
+    font-size: 11px;
+    color: #eb001b;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: "DM Sans", sans-serif;
+  }
+  .photo-input {
+    display: none;
+  }
+
+  .bid-card {
+    background: #0d0c0c;
+    border: 1px solid #2a1818;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bid-dots {
+    font-family: "DM Mono", monospace;
+    font-size: 13px;
+    color: #4a3535;
+    letter-spacing: 2px;
+    flex: 1;
+  }
+  .bid-last4 {
+    font-family: "DM Mono", monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: #f79e1b;
+    letter-spacing: 2px;
+  }
+  .bid-lock {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #1e1208;
+    border: 1px solid #5c4010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f79e1b;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .save-btn {
+    width: 100%;
+    background: #eb001b;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    font-family: "Syne", sans-serif;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+  }
+  .save-btn:active {
+    opacity: 0.85;
+  }
+
+  .profile-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 20px;
+    gap: 8px;
+  }
+  .hero-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #2e0a0a;
+    border: 3px solid #eb001b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-avatar-inner {
+    font-size: 28px;
+    font-weight: 700;
+    color: #eb001b;
+    font-family: "Syne", sans-serif;
+  }
+  .hero-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f0e8e8;
+    font-family: "Syne", sans-serif;
+  }
+  .hero-email {
+    font-size: 12px;
+    color: #4a3535;
+  }
+  .hero-bid {
+    font-size: 10px;
+    color: #6e5e5e;
+    font-family: "DM Mono", monospace;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .hero-bid span {
+    color: #f79e1b;
+  }
+  .verified-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1e1208;
+    border: 1px solid #5c4010;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: #f79e1b;
+    margin-top: 4px;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 80;
+    align-items: flex-end;
+  }
+  .modal-overlay.open {
+    display: flex;
+  }
+  .income-modal {
+    background: #160f0f;
+    border-radius: 24px 24px 0 0;
+    padding: 20px 16px;
+    width: 100%;
+    border-top: 1px solid #2a1818;
+  }
+  .modal-drag {
+    width: 36px;
+    height: 4px;
+    background: #2a1818;
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0e8e8;
+    font-family: "Syne", sans-serif;
+    margin-bottom: 14px;
+  }
+  .modal-field {
+    margin-bottom: 12px;
+  }
+  .modal-label {
+    font-size: 11px;
+    color: #6e5e5e;
+    margin-bottom: 5px;
+  }
+  .modal-input {
+    width: 100%;
+    background: #0d0c0c;
+    border: 1px solid #2a1818;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #f0e8e8;
+    font-size: 14px;
+    font-family: "DM Sans", sans-serif;
+    outline: none;
+  }
+  .modal-input:focus {
+    border-color: #eb001b;
+  }
+  .modal-save {
+    width: 100%;
+    background: #eb001b;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    font-family: "Syne", sans-serif;
+    margin-top: 6px;
+  }
+  .modal-cancel {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #4a3535;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: "DM Sans", sans-serif;
+  }
+</style>
+
+<h2 class="sr-only">CivicBridge</h2>
+
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status-bar" style="margin-top: 8px">
+      <span>9:41</span>
+      <span></span>
+      <span style="display: flex; gap: 5px; align-items: center"
+        ><i class="ti ti-wifi" style="font-size: 12px" aria-hidden="true"></i
+        ><i
+          class="ti ti-battery-2"
+          style="font-size: 12px"
+          aria-hidden="true"
+        ></i
+      ></span>
+    </div>
+
+    <div class="screen" id="screen">
+      <!-- HOME -->
+      <div class="page visible" id="home" style="padding: 0 16px">
+        <div class="profile-header">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="avatar-wrap">
+              <div class="avatar">CR</div>
+              <div class="avatar-dot"></div>
+            </div>
+            <div>
+              <div class="greeting">Good morning 👋</div>
+              <div class="username">Cristian R.</div>
+            </div>
+          </div>
+          <button class="notif-btn" aria-label="notifications">
+            <i
+              class="ti ti-bell"
+              style="font-size: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
+        <div class="card" style="display: flex; align-items: center; gap: 16px">
+          <div class="credit-ring">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#201818"
+                stroke-width="5"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#eb001b"
+                stroke-width="5"
+                stroke-dasharray="188.4"
+                stroke-dashoffset="46"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#f79e1b"
+                stroke-width="5"
+                stroke-dasharray="188.4"
+                stroke-dashoffset="168"
+                stroke-linecap="round"
+                opacity=".6"
+              />
+            </svg>
+            <div class="credit-ring-val"><span>748</span><span>FICO</span></div>
+          </div>
+          <div>
+            <div
+              style="
+                font-size: 10px;
+                color: #4a3535;
+                margin-bottom: 3px;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+              "
+            >
+              Credit Score
+            </div>
+            <div class="credit-badge">Very Good</div>
+            <div style="font-size: 10px; color: #4a3535; margin-top: 6px">
+              <span style="color: #f79e1b">+12 pts</span> this month
+            </div>
+            <div
+              style="
+                font-size: 9px;
+                color: #4a3535;
+                margin-top: 4px;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+              "
+            >
+              <i
+                class="ti ti-currency-ethereum"
+                style="font-size: 11px; color: #f79e1b"
+                aria-hidden="true"
+              ></i
+              >Secured on-chain
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Spending</span
+          ><span class="section-link">May 2026</span>
+        </div>
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              margin-bottom: 14px;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-size: 26px;
+                  font-weight: 700;
+                  color: #f0e8e8;
+                  font-family: &quot;Syne&quot;, sans-serif;
+                "
+              >
+                $2,847
+              </div>
+              <div style="font-size: 11px; color: #4a3535">
+                Total spent this month
+              </div>
+            </div>
+            <div style="display: flex; gap: 4px">
+              <button class="pill active">W</button
+              ><button class="pill">M</button><button class="pill">Y</button>
+            </div>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 38%; background: #5c1a1a"
+                ></div>
+              </div>
+              <div class="bar-label">M</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 55%; background: #5c1a1a"
+                ></div>
+              </div>
+              <div class="bar-label">T</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 42%; background: #5c1a1a"
+                ></div>
+              </div>
+              <div class="bar-label">W</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 70%; background: #eb001b"
+                ></div>
+              </div>
+              <div class="bar-label">T</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 48%; background: #5c1a1a"
+                ></div>
+              </div>
+              <div class="bar-label">F</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 85%; background: #f79e1b"
+                ></div>
+              </div>
+              <div class="bar-label">S</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  style="height: 30%; background: #5c1a1a"
+                ></div>
+              </div>
+              <div class="bar-label">S</div>
+            </div>
+          </div>
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px"
+          >
+            <div class="cat-chip">
+              <div class="cat-dot" style="background: #eb001b"></div>
+              <div class="cat-name">Food</div>
+              <div class="cat-amount">$640</div>
+            </div>
+            <div class="cat-chip">
+              <div class="cat-dot" style="background: #f79e1b"></div>
+              <div class="cat-name">Transport</div>
+              <div class="cat-amount">$320</div>
+            </div>
+            <div class="cat-chip">
+              <div class="cat-dot" style="background: #ff5f00"></div>
+              <div class="cat-name">Housing</div>
+              <div class="cat-amount">$1,200</div>
+            </div>
+            <div class="cat-chip">
+              <div class="cat-dot" style="background: #c87020"></div>
+              <div class="cat-name">Utilities</div>
+              <div class="cat-amount">$187</div>
+            </div>
+          </div>
+        </div>
+        <button class="receipt-btn">
+          <div class="receipt-icon">
+            <i class="ti ti-camera" aria-hidden="true"></i>
+          </div>
+          <div style="flex: 1">
+            <div style="font-size: 13px; font-weight: 500; color: #f0e8e8">
+              Scan a Receipt
+            </div>
+            <div style="font-size: 10px; color: #4a3535; margin-top: 1px">
+              Auto-log spending from photo
+            </div>
+          </div>
+          <i
+            class="ti ti-chevron-right"
+            style="color: #eb001b; font-size: 16px"
+            aria-hidden="true"
+          ></i>
+        </button>
+        <div class="section-header">
+          <span class="section-title">Income</span
+          ><button
+            class="add-income-btn"
+            onclick="
+              document.getElementById('income-modal').classList.add('open')
+            "
+          >
+            <i
+              class="ti ti-plus"
+              style="font-size: 13px"
+              aria-hidden="true"
+            ></i>
+            Add
+          </button>
+        </div>
+        <div class="card">
+          <div style="margin-bottom: 12px">
+            <div style="font-size: 10px; color: #4a3535; margin-bottom: 2px">
+              Total Monthly
+            </div>
+            <div
+              style="
+                font-size: 22px;
+                font-weight: 700;
+                color: #f0e8e8;
+                font-family: &quot;Syne&quot;, sans-serif;
+              "
+            >
+              $6,400
+            </div>
+          </div>
+          <div class="income-bar">
+            <div
+              class="income-seg"
+              style="width: 62%; background: #eb001b"
+            ></div>
+            <div
+              class="income-seg"
+              style="width: 23%; background: #f79e1b"
+            ></div>
+            <div
+              class="income-seg"
+              style="width: 15%; background: #ff5f00"
+            ></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div class="income-row">
+              <div class="income-dot" style="background: #eb001b"></div>
+              <div class="income-name">Primary Job</div>
+              <div class="income-amt">$4,000</div>
+              <div class="income-pct">62%</div>
+            </div>
+            <div class="income-row">
+              <div class="income-dot" style="background: #f79e1b"></div>
+              <div class="income-name">Agency</div>
+              <div class="income-amt">$1,500</div>
+              <div class="income-pct">23%</div>
+            </div>
+            <div class="income-row">
+              <div class="income-dot" style="background: #ff5f00"></div>
+              <div class="income-name">Rental</div>
+              <div class="income-amt">$900</div>
+              <div class="income-pct">15%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- financial planning button -->
+        <button
+          class="receipt-btn"
+          onclick="
+            document.getElementById('ai-chat-modal').classList.add('open')
+          "
+          style="
+            width: 100%;
+            margin-bottom: 16px;
+            border: 1px solid #fff;
+            border-style: solid;
+          "
+        >
+          <i
+            class="ti ti-brain"
+            aria-hidden="true"
+            style="color: #fff; font-size: 20px"
+          ></i>
+          <span style="color: #fff; font-size: 14px; font-weight: 500"
+            >Financial Planning</span
+          >
+        </button>
+
+        <div class="section-header">
+          <span class="section-title">Gov. Programs</span
+          ><span class="section-link">Manage</span>
+        </div>
+        <div class="card">
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #1a0808; border: 1px solid #5c1a1a"
+            >
+              <i
+                class="ti ti-heart"
+                style="color: #eb001b"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">SNAP Benefits</div>
+              <div class="prog-next">Renews Jun 1</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">$290/mo</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e0a0a;
+                  color: #eb001b;
+                  border: 1px solid #5c1a1a;
+                "
+              >
+                Active
+              </div>
+            </div>
+          </div>
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #2e1a0a; border: 1px solid #5c3a1a"
+            >
+              <i
+                class="ti ti-baby-carriage"
+                style="color: #f79e1b"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">WIC</div>
+              <div class="prog-next">Cert. expires Aug</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">$120/mo</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e0a0a;
+                  color: #eb001b;
+                  border: 1px solid #5c1a1a;
+                "
+              >
+                Active
+              </div>
+            </div>
+          </div>
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #1e1208; border: 1px solid #5c4010"
+            >
+              <i
+                class="ti ti-building-community"
+                style="color: #ff5f00"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">LIHEAP</div>
+              <div class="prog-next">Apply by Jul 15</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">—</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e1a0a;
+                  color: #f79e1b;
+                  border: 1px solid #5c3a1a;
+                "
+              >
+                Pending
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="page" id="dash" style="padding: 0 16px">
+        <div class="profile-header">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="avatar-wrap">
+              <div class="avatar">CR</div>
+              <div class="avatar-dot"></div>
+            </div>
+            <div>
+              <div class="greeting">Dashboard</div>
+              <div class="username">Cristian R.</div>
+            </div>
+          </div>
+          <div
+            class="receipt-icon"
+            style="
+              background: #2e0f0f;
+              border: 1px solid #5c1a1a;
+              cursor: pointer;
+            "
+          >
+            <i
+              class="ti ti-camera"
+              style="color: #eb001b; font-size: 18px"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+        <div class="card" style="display: flex; align-items: center; gap: 16px">
+          <div class="credit-ring">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#201818"
+                stroke-width="5"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#eb001b"
+                stroke-width="5"
+                stroke-dasharray="188.4"
+                stroke-dashoffset="46"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r="30"
+                fill="none"
+                stroke="#f79e1b"
+                stroke-width="5"
+                stroke-dasharray="188.4"
+                stroke-dashoffset="168"
+                stroke-linecap="round"
+                opacity=".6"
+              />
+            </svg>
+            <div class="credit-ring-val"><span>748</span><span>FICO</span></div>
+          </div>
+          <div>
+            <div
+              style="
+                font-size: 10px;
+                color: #4a3535;
+                margin-bottom: 3px;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+              "
+            >
+              Credit Score
+            </div>
+            <div class="credit-badge">Very Good</div>
+            <div
+              style="
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+              "
+            >
+              <div
+                style="
+                  background: #0d0c0c;
+                  border-radius: 7px;
+                  padding: 5px 7px;
+                "
+              >
+                <div style="font-size: 9px; color: #4a3535">Util.</div>
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #f0e8e8;
+                    font-family: &quot;Syne&quot;, sans-serif;
+                  "
+                >
+                  23%
+                </div>
+              </div>
+              <div
+                style="
+                  background: #0d0c0c;
+                  border-radius: 7px;
+                  padding: 5px 7px;
+                "
+              >
+                <div style="font-size: 9px; color: #4a3535">Age</div>
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #f0e8e8;
+                    font-family: &quot;Syne&quot;, sans-serif;
+                  "
+                >
+                  4.2y
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Income vs Spending</span
+          ><span class="section-link">6 months</span>
+        </div>
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+              margin-bottom: 4px;
+            "
+          >
+            <div
+              style="
+                font-size: 20px;
+                font-weight: 700;
+                color: #f0e8e8;
+                font-family: &quot;Syne&quot;, sans-serif;
+              "
+            >
+              +$3,553
+            </div>
+            <span style="font-size: 10px; color: #4a3535">Net this month</span>
+          </div>
+          <div style="font-size: 11px; color: #4a3535; margin-bottom: 14px">
+            Spending is
+            <span style="color: #f79e1b; font-weight: 500">44% of income</span>
+          </div>
+          <div class="vs-row">
+            <div class="vs-label">Income</div>
+            <div class="vs-track">
+              <div
+                class="vs-fill"
+                style="width: 100%; background: #eb001b"
+              ></div>
+            </div>
+            <div class="vs-val">$6,400</div>
+          </div>
+          <div class="vs-row">
+            <div class="vs-label">Spending</div>
+            <div class="vs-track">
+              <div
+                class="vs-fill"
+                style="width: 44%; background: #f79e1b"
+              ></div>
+            </div>
+            <div class="vs-val">$2,847</div>
+          </div>
+          <div class="vs-row" style="margin-bottom: 0">
+            <div class="vs-label">Savings</div>
+            <div class="vs-track">
+              <div
+                class="vs-fill"
+                style="width: 56%; background: #ff5f00"
+              ></div>
+            </div>
+            <div class="vs-val">$3,553</div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Income Sources</span
+          ><button
+            class="add-income-btn"
+            onclick="
+              document.getElementById('income-modal').classList.add('open')
+            "
+          >
+            <i
+              class="ti ti-plus"
+              style="font-size: 13px"
+              aria-hidden="true"
+            ></i>
+            Add
+          </button>
+        </div>
+        <div class="card">
+          <div class="income-bar">
+            <div
+              class="income-seg"
+              style="width: 62%; background: #eb001b"
+            ></div>
+            <div
+              class="income-seg"
+              style="width: 23%; background: #f79e1b"
+            ></div>
+            <div
+              class="income-seg"
+              style="width: 15%; background: #ff5f00"
+            ></div>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              margin-top: 10px;
+            "
+          >
+            <div class="income-row">
+              <div class="income-dot" style="background: #eb001b"></div>
+              <div class="income-name">Primary Job</div>
+              <div class="income-amt">$4,000</div>
+              <div class="income-pct">62%</div>
+            </div>
+            <div class="income-row">
+              <div class="income-dot" style="background: #f79e1b"></div>
+              <div class="income-name">Agency Revenue</div>
+              <div class="income-amt">$1,500</div>
+              <div class="income-pct">23%</div>
+            </div>
+            <div class="income-row">
+              <div class="income-dot" style="background: #ff5f00"></div>
+              <div class="income-name">Rental Income</div>
+              <div class="income-amt">$900</div>
+              <div class="income-pct">15%</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Gov. Programs</span
+          ><span class="section-link">Manage</span>
+        </div>
+        <div class="card">
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #1a0808; border: 1px solid #5c1a1a"
+            >
+              <i
+                class="ti ti-heart"
+                style="color: #eb001b"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">SNAP Benefits</div>
+              <div class="prog-next">Renews Jun 1 · EBT ••4521</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">$290/mo</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e0a0a;
+                  color: #eb001b;
+                  border: 1px solid #5c1a1a;
+                "
+              >
+                Active
+              </div>
+            </div>
+          </div>
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #2e1a0a; border: 1px solid #5c3a1a"
+            >
+              <i
+                class="ti ti-baby-carriage"
+                style="color: #f79e1b"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">WIC</div>
+              <div class="prog-next">Cert. expires Aug 2026</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">$120/mo</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e0a0a;
+                  color: #eb001b;
+                  border: 1px solid #5c1a1a;
+                "
+              >
+                Active
+              </div>
+            </div>
+          </div>
+          <div class="program-item">
+            <div
+              class="prog-icon"
+              style="background: #1e1208; border: 1px solid #5c4010"
+            >
+              <i
+                class="ti ti-building-community"
+                style="color: #ff5f00"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="prog-name">LIHEAP</div>
+              <div class="prog-next">Apply by Jul 15</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="prog-amt">—</div>
+              <div
+                class="status-pill"
+                style="
+                  background: #2e1a0a;
+                  color: #f79e1b;
+                  border: 1px solid #5c3a1a;
+                "
+              >
+                Pending
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WALLET -->
+      <div class="page" id="wallet" style="padding: 0 16px">
+        <div class="profile-header">
+          <div>
+            <div class="greeting">Web3 Wallet</div>
+            <div class="username">On-Chain Assets</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                background: #1e1208;
+                border: 1px solid #5c4010;
+                border-radius: 8px;
+                padding: 5px 9px;
+              "
+            >
+              <div
+                style="
+                  width: 7px;
+                  height: 7px;
+                  border-radius: 50%;
+                  background: #f79e1b;
+                "
+              ></div>
+              <span
+                style="
+                  font-size: 10px;
+                  color: #f79e1b;
+                  font-family: &quot;DM Mono&quot;, monospace;
+                "
+                >Polygon</span
+              >
+            </div>
+            <button class="notif-btn">
+              <i
+                class="ti ti-settings"
+                style="font-size: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+        <div class="wallet-hero">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 18px;
+            "
+          >
+            <div class="wallet-addr">0x3f4a…<span>b92c</span></div>
+            <div style="display: flex; gap: 6px">
+              <button
+                style="
+                  background: #1e1212;
+                  border: 1px solid #2a1818;
+                  border-radius: 7px;
+                  padding: 4px 8px;
+                  cursor: pointer;
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                  color: #6e5e5e;
+                  font-size: 10px;
+                  font-family: &quot;DM Sans&quot;, sans-serif;
+                "
+              >
+                <i
+                  class="ti ti-copy"
+                  style="font-size: 12px"
+                  aria-hidden="true"
+                ></i
+                >Copy</button
+              ><button
+                style="
+                  background: #1e1212;
+                  border: 1px solid #2a1818;
+                  border-radius: 7px;
+                  padding: 4px 8px;
+                  cursor: pointer;
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                  color: #6e5e5e;
+                  font-size: 10px;
+                  font-family: &quot;DM Sans&quot;, sans-serif;
+                "
+              >
+                <i
+                  class="ti ti-external-link"
+                  style="font-size: 12px"
+                  aria-hidden="true"
+                ></i
+                >Explorer
+              </button>
+            </div>
+          </div>
+          <div
+            style="
+              font-size: 11px;
+              color: #4a3535;
+              margin-bottom: 4px;
+              text-transform: uppercase;
+              letter-spacing: 0.6px;
+            "
+          >
+            Total Portfolio
+          </div>
+          <div
+            style="
+              font-size: 32px;
+              font-weight: 700;
+              color: #f0e8e8;
+              font-family: &quot;Syne&quot;, sans-serif;
+              line-height: 1;
+            "
+          >
+            $4,821.36
+          </div>
+          <div style="font-size: 11px; color: #4a3535; margin-top: 4px">
+            <span style="color: #eb001b">▲ +$143.20 (3.1%)</span> today
+          </div>
+          <div class="wallet-actions">
+            <div class="w-action">
+              <div class="w-action-btn">
+                <i class="ti ti-arrow-up" aria-hidden="true"></i>
+              </div>
+              <div class="w-action-label">Send</div>
+            </div>
+            <div class="w-action">
+              <div class="w-action-btn">
+                <i class="ti ti-arrow-down" aria-hidden="true"></i>
+              </div>
+              <div class="w-action-label">Receive</div>
+            </div>
+            <div class="w-action">
+              <div class="w-action-btn">
+                <i class="ti ti-arrows-exchange" aria-hidden="true"></i>
+              </div>
+              <div class="w-action-label">Swap</div>
+            </div>
+            <div class="w-action">
+              <div class="w-action-btn">
+                <i class="ti ti-chart-line" aria-hidden="true"></i>
+              </div>
+              <div class="w-action-label">Earn</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Stablecoins</span
+          ><span class="section-link">$3,450 total</span>
+        </div>
+        <div class="card">
+          <div class="token-row">
+            <div
+              class="token-icon"
+              style="
+                background: #1a1808;
+                border: 1px solid #5c4010;
+                color: #f79e1b;
+              "
+            >
+              U
+            </div>
+            <div>
+              <div class="token-name">USD Coin</div>
+              <div class="token-network">USDC · Polygon</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="token-usd">$2,100.00</div>
+              <div class="token-bal">2,100.00 USDC</div>
+              <div class="token-change" style="color: #eb001b">
+                Pegged $1.00
+              </div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div
+              class="token-icon"
+              style="
+                background: #1e1208;
+                border: 1px solid #5c4010;
+                color: #f79e1b;
+              "
+            >
+              D
+            </div>
+            <div>
+              <div class="token-name">Dai</div>
+              <div class="token-network">DAI · Polygon</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="token-usd">$850.00</div>
+              <div class="token-bal">850.00 DAI</div>
+              <div class="token-change" style="color: #eb001b">
+                Pegged $1.00
+              </div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div
+              class="token-icon"
+              style="
+                background: #1a1808;
+                border: 1px solid #5c4010;
+                color: #f79e1b;
+              "
+            >
+              T
+            </div>
+            <div>
+              <div class="token-name">Tether</div>
+              <div class="token-network">USDT · Polygon</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="token-usd">$500.00</div>
+              <div class="token-bal">500.00 USDT</div>
+              <div class="token-change" style="color: #eb001b">
+                Pegged $1.00
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Crypto Assets</span
+          ><span class="section-link">$1,371 total</span>
+        </div>
+        <div class="card">
+          <div class="token-row">
+            <div
+              class="token-icon"
+              style="
+                background: #2e1208;
+                border: 1px solid #7c3010;
+                color: #ff5f00;
+              "
+            >
+              E
+            </div>
+            <div>
+              <div class="token-name">Ethereum</div>
+              <div class="token-network">ETH · Polygon</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="token-usd">$971.40</div>
+              <div class="token-bal">0.2617 ETH</div>
+              <div class="token-change" style="color: #f79e1b">▲ +2.8%</div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div
+              class="token-icon"
+              style="
+                background: #2e1a0a;
+                border: 1px solid #5c3a1a;
+                color: #f79e1b;
+              "
+            >
+              P
+            </div>
+            <div>
+              <div class="token-name">Polygon</div>
+              <div class="token-network">MATIC · Native</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="token-usd">$399.96</div>
+              <div class="token-bal">909.0 MATIC</div>
+              <div class="token-change" style="color: #f79e1b">▲ +1.4%</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-header">
+          <span class="section-title">Recent Transactions</span
+          ><span class="section-link">View all</span>
+        </div>
+        <div class="card">
+          <div class="tx-row">
+            <div
+              class="tx-icon"
+              style="background: #2e0a0a; border: 1px solid #5c1a1a"
+            >
+              <i
+                class="ti ti-arrow-up"
+                style="color: #eb001b; font-size: 14px"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="tx-name">Sent USDC</div>
+              <div class="tx-date">0x9fa2…3b1e · May 26</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="tx-amt" style="color: #eb001b">−$200.00</div>
+              <div class="tx-hash">confirmed</div>
+            </div>
+          </div>
+          <div class="tx-row">
+            <div
+              class="tx-icon"
+              style="background: #1e1208; border: 1px solid #5c4010"
+            >
+              <i
+                class="ti ti-arrows-exchange"
+                style="color: #ff5f00; font-size: 14px"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="tx-name">Swapped ETH → DAI</div>
+              <div class="tx-date">0x2c77…f04a · May 24</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="tx-amt" style="color: #f79e1b">+$410.00</div>
+              <div class="tx-hash">confirmed</div>
+            </div>
+          </div>
+          <div class="tx-row">
+            <div
+              class="tx-icon"
+              style="background: #2e0a0a; border: 1px solid #5c1a1a"
+            >
+              <i
+                class="ti ti-arrow-down"
+                style="color: #f79e1b; font-size: 14px"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div>
+              <div class="tx-name">Received USDC</div>
+              <div class="tx-date">0x8db3…112c · May 22</div>
+            </div>
+            <div style="margin-left: auto; text-align: right">
+              <div class="tx-amt" style="color: #f79e1b">+$1,000.00</div>
+              <div class="tx-hash">confirmed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="page" id="profile" style="padding: 0 16px">
+        <div class="profile-header">
+          <div>
+            <div class="greeting">Account</div>
+            <div class="username">My Profile</div>
+          </div>
+          <button class="notif-btn" aria-label="settings">
+            <i
+              class="ti ti-settings"
+              style="font-size: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
+
+        <!-- hero summary -->
+        <div class="profile-hero">
+          <div class="hero-avatar" id="heroAvatar">
+            <div class="hero-avatar-inner" id="heroInitials">CR</div>
+            <img
+              id="heroImg"
+              src=""
+              style="
+                display: none;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                position: absolute;
+                inset: 0;
+              "
+              alt="profile photo"
+            />
+          </div>
+          <div class="hero-name" id="heroName">Cristian R.</div>
+          <div class="hero-email" id="heroEmail">
+            cristian@maxmarketingfirm.com
+          </div>
+          <div class="hero-bid">
+            <i
+              class="ti ti-link"
+              style="font-size: 12px; color: #f79e1b"
+              aria-hidden="true"
+            ></i
+            >MC BID ····<span id="heroBid4">9F2A</span>
+          </div>
+          <div class="verified-badge">
+            <i
+              class="ti ti-shield-check"
+              style="font-size: 13px"
+              aria-hidden="true"
+            ></i
+            >Identity Verified
+          </div>
+        </div>
+
+        <!-- photo upload -->
+        <div class="section-header">
+          <span class="section-title">Profile Photo</span>
+        </div>
+        <div class="card">
+          <div
+            class="photo-upload-area"
+            id="photoUploadArea"
+            onclick="document.getElementById('photoInput').click()"
+          >
+            <div class="photo-preview" id="photoPreview">
+              <div class="photo-preview-inner" id="previewInitials">CR</div>
+              <img
+                id="previewImg"
+                src=""
+                style="
+                  display: none;
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  position: absolute;
+                  inset: 0;
+                  border-radius: 50%;
+                "
+                alt=""
+              />
+            </div>
+            <div class="photo-upload-label" id="uploadLabel">
+              Tap to upload photo
+            </div>
+            <div class="photo-upload-sub">JPG, PNG or GIF · Max 5MB</div>
+            <input
+              type="file"
+              id="photoInput"
+              class="photo-input"
+              accept="image/*"
+            />
+          </div>
+          <div class="field-hint">
+            <i
+              class="ti ti-info-circle"
+              style="font-size: 13px"
+              aria-hidden="true"
+            ></i
+            >Photo is stored encrypted on-chain and visible only to you
+          </div>
+        </div>
+
+        <!-- username -->
+        <div class="section-header">
+          <span class="section-title">Username</span>
+        </div>
+        <div class="card">
+          <div class="field-group" style="margin-bottom: 0">
+            <div class="field-label">Display name</div>
+            <div class="field-input-row">
+              <input
+                class="field-input"
+                id="usernameInput"
+                type="text"
+                value="Cristian R."
+                placeholder="Your display name"
+                oninput="syncHeroName(this.value)"
+              />
+              <button class="field-icon-btn" aria-label="edit username">
+                <i class="ti ti-pencil" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="field-hint">
+              <i class="ti ti-at" style="font-size: 13px" aria-hidden="true"></i
+              >Visible on transactions and shared dashboards
+            </div>
+          </div>
+        </div>
+
+        <!-- blockchain ID -->
+        <div class="section-header">
+          <span class="section-title">Blockchain ID</span>
+        </div>
+        <div class="card">
+          <div class="field-group" style="margin-bottom: 10px">
+            <div class="field-label">Mastercard Unique Blockchain ID</div>
+            <div class="bid-card">
+              <div class="bid-dots">MC·····················</div>
+              <div class="bid-last4" id="bid4Display">9F2A</div>
+              <div class="bid-lock">
+                <i class="ti ti-lock" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <div style="flex: 1">
+              <div class="field-label" style="margin-bottom: 6px">
+                Update last 4 digits
+              </div>
+              <input
+                class="field-input mono"
+                id="bid4Input"
+                type="text"
+                maxlength="4"
+                placeholder="_ _ _ _"
+                value="9F2A"
+                oninput="
+                  this.value = this.value
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9]/g, '');
+                  syncBid4(this.value);
+                "
+                style="letter-spacing: 4px; text-align: center; font-size: 16px"
+              />
+            </div>
+          </div>
+          <div class="field-hint" style="margin-top: 8px">
+            <i
+              class="ti ti-shield-lock"
+              style="font-size: 13px; color: #f79e1b"
+              aria-hidden="true"
+            ></i
+            >Full ID is encrypted. Only the last 4 characters are displayed for
+            verification.
+          </div>
+        </div>
+
+        <!-- email -->
+        <div class="section-header">
+          <span class="section-title">Email Address</span>
+        </div>
+        <div class="card">
+          <div class="field-group" style="margin-bottom: 0">
+            <div class="field-label">Email</div>
+            <div class="field-input-row">
+              <input
+                class="field-input"
+                id="emailInput"
+                type="email"
+                value="cristian@maxmarketingfirm.com"
+                placeholder="your@email.com"
+                oninput="syncHeroEmail(this.value)"
+                style="padding-right: 80px"
+              />
+              <div
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                  background: #0e2e27;
+                  border: 1px solid;
+                  border-color: #1a5c4e;
+                  border-radius: 6px;
+                  padding: 3px 7px;
+                "
+              >
+                <i
+                  class="ti ti-circle-check"
+                  style="font-size: 11px; color: #4ade80"
+                  aria-hidden="true"
+                ></i>
+                <span style="font-size: 10px; color: #4ade80">Verified</span>
+              </div>
+            </div>
+            <div class="field-hint">
+              <i
+                class="ti ti-mail"
+                style="font-size: 13px"
+                aria-hidden="true"
+              ></i
+              >Used for account recovery and notifications
+            </div>
+          </div>
+        </div>
+
+        <!-- save -->
+        <button class="save-btn" onclick="handleSave()">Save Changes</button>
+        <div
+          id="saveConfirm"
+          style="
+            text-align: center;
+            font-size: 11px;
+            color: #4a3535;
+            margin-top: 8px;
+            height: 14px;
+            transition: opacity 0.3s;
+          "
+        ></div>
+        <div style="height: 8px"></div>
+      </div>
+    </div>
+
+    <!-- tab bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">
+        <i class="ti ti-home" aria-hidden="true"></i><span>Home</span>
+      </button>
+      <button class="tab-btn" id="tab-dash" onclick="switchTab('dash')">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i
+        ><span>Dashboard</span>
+      </button>
+      <button class="tab-btn" id="tab-wallet" onclick="switchTab('wallet')">
+        <i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span>
+      </button>
+      <button class="tab-btn" id="tab-profile" onclick="switchTab('profile')">
+        <i class="ti ti-user" aria-hidden="true"></i><span>Profile</span>
+      </button>
+    </div>
+
+    <!-- income modal -->
+    <div class="modal-overlay" id="income-modal">
+      <div class="income-modal">
+        <div class="modal-drag"></div>
+        <div class="modal-title">Add Income Source</div>
+        <div class="modal-field">
+          <div class="modal-label">Source name</div>
+          <input
+            class="modal-input"
+            type="text"
+            placeholder="e.g. Freelance work"
+          />
+        </div>
+        <div class="modal-field">
+          <div class="modal-label">Amount</div>
+          <input class="modal-input" type="number" placeholder="0.00" />
+        </div>
+        <div class="modal-field">
+          <div class="modal-label">Frequency</div>
+          <select
+            class="modal-input"
+            style="background: #0d0c0c; color: #f0e8e8; appearance: none"
+          >
+            <option>Monthly</option>
+            <option>Bi-weekly</option>
+            <option>Weekly</option>
+            <option>One-time</option>
+          </select>
+        </div>
+        <button
+          class="modal-save"
+          onclick="
+            document.getElementById('income-modal').classList.remove('open')
+          "
+        >
+          Save Income
+        </button>
+        <button
+          class="modal-cancel"
+          onclick="
+            document.getElementById('income-modal').classList.remove('open')
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- ai chat modal -->
+    <div class="modal-overlay" id="ai-chat-modal">
+      <div
+        class="income-modal"
+        style="height: 600px; display: flex; flex-direction: column"
+      >
+        <div class="modal-drag"></div>
+        <div class="modal-title">Financial Planning AI</div>
+
+        <!-- chat messages container -->
+        <div
+          id="chat-messages"
+          style="
+            flex: 1;
+            overflow-y: auto;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          "
+        >
+          <div
+            style="
+              background: #1a0808;
+              border: 1px solid #201818;
+              border-radius: 12px;
+              padding: 12px;
+              font-size: 13px;
+              color: #f0e8e8;
+              line-height: 1.5;
+            "
+          >
+            Hello! I'm your AI financial planning assistant. How can I help you
+            today?
+          </div>
+        </div>
+
+        <!-- chat input -->
+        <div style="display: flex; gap: 8px; margin-bottom: 12px">
+          <input
+            id="chat-input"
+            class="modal-input"
+            type="text"
+            placeholder="Ask me anything about your finances..."
+            style="flex: 1"
+            onkeypress="if (event.key === 'Enter') sendChatMessage();"
+          />
+          <button
+            onclick="sendChatMessage()"
+            style="
+              background: #eb001b;
+              border: none;
+              border-radius: 12px;
+              padding: 0 16px;
+              color: #fff;
+              font-weight: 600;
+              cursor: pointer;
+              font-size: 13px;
+              font-family: &quot;DM Sans&quot;, sans-serif;
+            "
+          >
+            Send
+          </button>
+        </div>
+
+        <button
+          onclick="
+            document.getElementById('ai-chat-modal').classList.remove('open')
+          "
+          style="
+            width: 100%;
+            background: #2e0a0a;
+            border: 1px solid #5c1a1a;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #eb001b;
+            cursor: pointer;
+            font-family: &quot;Syne&quot;, sans-serif;
+            margin-top: 8px;
+          "
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(t) {
+    ["home", "dash", "wallet", "profile"].forEach((id) => {
+      const pg = document.getElementById(id);
+      if (pg) pg.classList.remove("visible");
+      const tb = document.getElementById("tab-" + id);
+      if (tb) tb.classList.remove("active");
+    });
+    const pg = document.getElementById(t);
+    if (pg) pg.classList.add("visible");
+    const tb = document.getElementById("tab-" + t);
+    if (tb) tb.classList.add("active");
+    document.getElementById("screen").scrollTop = 0;
+  }
+
+  document.querySelectorAll(".pill").forEach((p) => {
+    p.addEventListener("click", function () {
+      document
+        .querySelectorAll(".pill")
+        .forEach((x) => x.classList.remove("active"));
+      this.classList.add("active");
+    });
+  });
+
+  function syncHeroName(v) {
+    const el = document.getElementById("heroName");
+    if (el) el.textContent = v || "—";
+    const ini = document.getElementById("heroInitials");
+    const words = v.trim().split(" ");
+    const init = (words[0]?.[0] || "") + (words[1]?.[0] || "");
+    if (ini) ini.textContent = init.toUpperCase() || "?";
+    const pini = document.getElementById("previewInitials");
+    if (pini) pini.textContent = init.toUpperCase() || "?";
+  }
+
+  function syncHeroEmail(v) {
+    const el = document.getElementById("heroEmail");
+    if (el) el.textContent = v || "—";
+  }
+
+  function syncBid4(v) {
+    const d = document.getElementById("bid4Display");
+    if (d) d.textContent = v.length === 4 ? v : "····";
+    const h = document.getElementById("heroBid4");
+    if (h) h.textContent = v.length === 4 ? v : "····";
+  }
+
+  document
+    .getElementById("photoInput")
+    .addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const src = ev.target.result;
+        const pimg = document.getElementById("previewImg");
+        const pini = document.getElementById("previewInitials");
+        const himg = document.getElementById("heroImg");
+        const hini = document.getElementById("heroInitials");
+        if (pimg) {
+          pimg.src = src;
+          pimg.style.display = "block";
+        }
+        if (pini) pini.style.display = "none";
+        if (himg) {
+          himg.src = src;
+          himg.style.display = "block";
+        }
+        if (hini) hini.style.display = "none";
+        const lbl = document.getElementById("uploadLabel");
+        if (lbl) lbl.textContent = "Photo uploaded ✓";
+      };
+      reader.readAsDataURL(file);
+    });
+
+  function handleSave() {
+    const btn = document.querySelector(".save-btn");
+    const conf = document.getElementById("saveConfirm");
+    if (btn) {
+      btn.textContent = "Saved ✓";
+      btn.style.background = "#c8000f";
+    }
+    if (conf) {
+      conf.textContent = "Profile updated successfully";
+      conf.style.color = "#f79e1b";
+    }
+    setTimeout(() => {
+      if (btn) {
+        btn.textContent = "Save Changes";
+        btn.style.background = "#eb001b";
+      }
+      if (conf) conf.textContent = "";
+    }, 2200);
+  }
+
+  function sendChatMessage() {
+    const input = document.getElementById("chat-input");
+    const messagesContainer = document.getElementById("chat-messages");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    // Add user message
+    const userMsg = document.createElement("div");
+    userMsg.style.cssText =
+      "background: #eb001b; border-radius: 12px; padding: 12px; font-size: 13px; color: #fff; line-height: 1.5; align-self: flex-end; max-width: 80%;";
+    userMsg.textContent = message;
+    messagesContainer.appendChild(userMsg);
+
+    input.value = "";
+
+    // Simulate AI response
+    setTimeout(() => {
+      const aiMsg = document.createElement("div");
+      aiMsg.style.cssText =
+        "background: #1a0808; border: 1px solid #201818; border-radius: 12px; padding: 12px; font-size: 13px; color: #f0e8e8; line-height: 1.5; max-width: 80%;";
+
+      const responses = [
+        "Based on your income of $6,400/month, I recommend saving at least 20% ($1,280) for emergency funds and investments.",
+        "Your rental income of $900 is a great passive income stream. Consider diversifying with additional properties or REITs.",
+        "I can help you create a budget plan. Would you like me to analyze your spending categories?",
+        "With your current income, you could qualify for better investment opportunities. Let's explore your options.",
+        "Emergency funds are crucial. I recommend building 3-6 months of expenses as a safety net.",
+      ];
+
+      aiMsg.textContent =
+        responses[Math.floor(Math.random() * responses.length)];
+      messagesContainer.appendChild(aiMsg);
+
+      // Scroll to bottom
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }, 800);
+
+    // Scroll to bottom
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+</script>
