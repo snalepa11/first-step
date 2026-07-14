@@ -1,4 +1,4 @@
-#Civic Bridge
+# Civic Bridge
 
 This is an application built during a The Knoeledge House X Mastercard Hackthon.
 The application was created for the purpose of creating a bridge between unbanked people and the modern banking system. The number 1 reason people are unbanked is due to bank fees associated with overdraft withdrawal or low account balance. This application's purpose is to bridge the gap for these individuals using web3 technology and data analysis. 
